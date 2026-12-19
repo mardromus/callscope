@@ -26,7 +26,7 @@ accepting connections (ECONNREFUSED): it was down, restarting, or listening on a
 
 ## CLI demo
 
-[Download the captioned demo (MP4, 2 min 20 sec)](output/video/CallScope-CLI.mp4?raw=true) · [Download subtitles (SRT)](output/video/CallScope-CLI.srt?raw=true)
+[Download the captioned demo (MP4, 2 min 20 sec)](output/video/CallScope-CLI.mp4?raw=true) 
 
 Watch CallScope trace three failed orders in a Windows console running WSL. Inventory responds on port 9101, but all nine payment connections to port 9102 fail. After the payment service starts, all three orders succeed.
 
