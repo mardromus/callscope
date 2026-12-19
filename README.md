@@ -24,6 +24,32 @@ callscope: 372 events, 6 findings. Root cause: The service at 127.0.0.1:19102 wa
 accepting connections (ECONNREFUSED): it was down, restarting, or listening on a different port.
 ```
 
+## CLI demo
+
+[Download the captioned demo (MP4, 2 min 20 sec)](output/video/CallScope-CLI.mp4?raw=true) · [Download subtitles (SRT)](output/video/CallScope-CLI.srt?raw=true)
+
+Watch CallScope trace three failed orders in a Windows console running WSL. Inventory responds on port 9101, but all nine payment connections to port 9102 fail. After the payment service starts, all three orders succeed.
+
+| Time | What to watch for |
+|---|---|
+| 0:00 | See how function calls and network activity feed into one trace. |
+| 0:10 | Record the order service, inspect retries and compare the two ports. |
+| 0:43 | Read the root cause, start the payment service and repeat the test. |
+| 1:12 | Export HTML, Markdown and JSON reports. |
+| 1:26 | Generate a DNS failure and import a separate `strace` log. |
+| 2:00 | Review CLI options and a saved Gemma 4 investigation log. |
+
+## Documentation
+
+The [10-page developer guide (PDF)](output/pdf/CallScope-Guide.pdf) covers setup, trace capture, all 18 detectors, root cause analysis, C library integration and troubleshooting. Its worked example uses a separate [eight-order payment failure trace](examples/sample-logs/payment-down.jsonl). To try local AI from this repository, follow **From a clean checkout** on page 7.
+
+| Reference | What it explains |
+|---|---|
+| [Architecture](docs/architecture.md) | How the recorder and analyzer link network calls to stack frames |
+| [Trace format](docs/log-format.md) | JSONL event types and fields |
+| [Detectors](docs/detectors.md) | Which symptoms trigger each finding |
+| [Root cause analysis](docs/ai-rca.md) | How offline rules rank causes and the optional AI agent checks evidence |
+
 ## What it does
 
 | Level | How it is captured | What you learn |

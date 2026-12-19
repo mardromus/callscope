@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:03,462
+CallScope traces function calls and network activity.
+
+2
+00:00:03,502 --> 00:00:09,861
+Each order needs both inventory and payment.
+
+3
+00:00:09,901 --> 00:00:17,018
+Record three orders with the payment service offline.
+
+4
+00:00:17,058 --> 00:00:21,318
+All three orders failed. The payment port refused connections.
+
+5
+00:00:21,358 --> 00:00:26,889
+Follow the failures back to the first connection attempt.
+
+6
+00:00:26,929 --> 00:00:32,389
+Three orders made nine payment attempts. All nine failed.
+
+7
+00:00:32,429 --> 00:00:37,871
+Compare the time spent in each function and the two ports.
+
+8
+00:00:37,911 --> 00:00:43,371
+Inventory succeeded on 9101. Payment failed on 9102.
+
+9
+00:00:43,411 --> 00:00:48,815
+Ask CallScope for the likely cause and suggested fixes.
+
+10
+00:00:48,855 --> 00:00:55,815
+Check the service and port before changing the retry logic.
+
+11
+00:00:55,855 --> 00:01:01,141
+Start the payment service on port 9102.
+
+12
+00:01:01,181 --> 00:01:07,916
+Run the same three orders again.
+
+13
+00:01:07,956 --> 00:01:11,916
+All three orders now succeed.
+
+14
+00:01:11,956 --> 00:01:21,547
+Export the original failure as HTML, Markdown and JSON.
+
+15
+00:01:21,587 --> 00:01:26,285
+The reports sit alongside the original trace.
+
+16
+00:01:26,325 --> 00:01:33,955
+List the built-in test scenarios.
+
+17
+00:01:33,995 --> 00:01:38,404
+Generate a trace with a DNS failure.
+
+18
+00:01:38,444 --> 00:01:45,821
+Find the hostname that failed to resolve.
+
+19
+00:01:45,861 --> 00:01:52,593
+Import a system call log collected with strace.
+
+20
+00:01:52,633 --> 00:01:59,747
+Run the same analysis on the imported trace.
+
+21
+00:01:59,787 --> 00:02:05,229
+You can adjust timing thresholds or request JSON output.
+
+22
+00:02:05,269 --> 00:02:09,229
+Use --ai for a model and --verbose to see its tool calls.
+
+23
+00:02:09,269 --> 00:02:13,571
+Here is a saved log from an earlier AI investigation.
+
+24
+00:02:13,611 --> 00:02:19,471
+Gemma 4 checked finding F01 and identified the payment outage.
